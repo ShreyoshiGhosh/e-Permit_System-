@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* 1. Tell Tailwind v4 to trigger 'dark:' classes when the '.dark' class is present */
+@variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --color-primary: #2563eb;
+}
+
+@layer base {
+  body {
+    /* 2. Added the dark prefixes here so the main background changes instantly */
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-50 transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600;
+}
